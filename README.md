@@ -24,16 +24,29 @@ Fuente: Plataforma Nacional de Datos Abiertos del Perú (licencia ODC-BY).
 
 ```
 ├── README.md
-├── OPS3_Avance1_Kaggle.ipynb   # Avance 1: carga, unión y primer análisis con PySpark
+├── OPS3_Avance1_Kaggle.ipynb   # Avance 1: carga, unión y primer análisis (Fig. 1 a 11)
+├── OPS3_Avance2_Kaggle.ipynb   # Avance 2: selección, tratamiento, modelos y rendimiento (Fig. 12 a 23)
+├── Informe_Final_INDECOPI_OPS3.docx   # informe final
 └── data/                       # los 4 archivos originales de INDECOPI
 ```
 
+## Temas del curso aplicados
+
+- **Semana 3 – Algoritmos paralelos y técnicas de paralelización:** join distribuido, MapReduce con RDD, particiones.
+- **Semana 11 – Machine Learning distribuido:** Regresión Logística y Random Forest con Spark MLlib.
+- **Semana 14 – Monitoreo y gestión del rendimiento:** tiempos por etapa, RDD vs DataFrame, particiones de shuffle, speedup con 1, 2 y 4 núcleos.
+
+## Resultados principales
+
+- El 67.1 % de las denuncias del OPS3 (2015–2016) se resolvió fuera del plazo de 30 días hábiles.
+- Mejor modelo: Regresión Logística (accuracy 72.4 % frente a 70.9 % de la línea base; AUC 0.688). En el 20 % de denuncias de mayor riesgo, el 89.6 % realmente se demoró.
+- Speedup del entrenamiento con 4 núcleos: 1.33 (fracción secuencial estimada de 66.6 %, Ley de Amdahl).
+
 ## Cómo ejecutar en Kaggle
 
-1. En Kaggle: **Create → New Notebook → File → Import Notebook** y subir `OPS3_Avance1_Kaggle.ipynb`.
+1. En Kaggle: **Create → New Notebook → File → Import Notebook** y subir el notebook (primero el Avance 1, luego el Avance 2).
 2. Panel derecho → **Session options** → activar **Internet** (la primera vez pide verificar el celular).
-3. En la celda de configuración, cambiar `USUARIO` y `REPOSITORIO` por los de este repositorio.
-4. **Run All**.
+3. **Run All**. Los notebooks ya leen los datos desde este repositorio.
 
 ## Integrantes
 
